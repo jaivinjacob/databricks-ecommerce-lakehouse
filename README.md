@@ -25,7 +25,7 @@ Databricks bridges gap between data engineering and analytics.
 
 ## 3. Architecture & The Medallion Flow
 
-#### Databricks 
+#### Databricks(Reference)
 
 <img width="17234" height="7528" alt="databricks_architecture" src="https://github.com/user-attachments/assets/34bf4422-0ff0-4560-aa8a-34179f834b94" />
 
