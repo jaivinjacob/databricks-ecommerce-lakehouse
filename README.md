@@ -2,7 +2,7 @@
 
 This is a project which I have built to showcase how real world e-commerce data is handle in Databricks.
 
-Instead of dumping file into a DB, I have used a structured Medallion Architecture(bronze, Silver, Gold) to convert the raw csv into analysis ready clean data.
+Instead of dumping file into a DB, I have used a structured Medallion Architecture(Bronze, Silver, Gold) to convert the raw csv into analysis ready clean data.
 
 Here is a breakdown of how I designed and implemented the full solution.
 
