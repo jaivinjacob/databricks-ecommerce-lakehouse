@@ -99,19 +99,27 @@ While I initially ran the notebooks step-by-step( setup -> Bronze -> Silver -> G
 
 ## 8. Repository Structure
 
-databricks-ecommerce-lakehouse
-├── notebooks
-│   ├── 01_setup
+```text
+databricks-ecommerce-lakehouse/
+│
+├── notebooks/
+│   ├── 01_setup/
 │   │   └── setup_catalog.ipynb
-│   ├── 02_bronze
+│   │
+│   ├── 02_bronze/
 │   │   ├── 1_dim_bronze.ipynb
 │   │   └── 1_fact_bronze.ipynb
-│   ├── 03_silver
+│   │
+│   ├── 03_silver/
 │   │   ├── 2_dim_silver.ipynb
 │   │   └── 2_fact_silver.ipynb
-│   └── 04_gold
+│   │
+│   └── 04_gold/
 │       ├── 3_dim_gold.ipynb
 │       └── 3_fact_gold.ipynb
-├── sql
+│
+├── sql/
 │   └── denorm_view.sql
+│
 └── README.md
+```
