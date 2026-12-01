@@ -68,6 +68,9 @@ graph LR
   - Calculated gross_amount (quantity * unit_price), discount_amount, and net_amount (gross - discount + tax).
   - Because transactions came in 7 different currencies (INR, USD, GBP, AUD, CAD, SGD, AED), I joined the table with a fixed FX rate lookup table (relative to INR as of October 2025) and generated a standardized sale_amount_inr column for cross currency revenue analysis.
 
+<img width="1912" height="872" alt="image" src="https://github.com/user-attachments/assets/77e66f85-dc6e-446e-8613-165eb338ef05" />
+
+
 ## 5. Gold Layer
 Here my goal was to build a classic STAR schema, so that the business users don't have to perform joins or conversions.
 
@@ -76,6 +79,8 @@ Here my goal was to build a classic STAR schema, so that the business users don'
 - gld_dim_products: A denormalized product catalog joining products with their respective brand names and category names so users don't have to join three tables just to see what product category was sold.
 - gld_fact_order_items: The transactional table storing foreign keys (date_id, customer_id, product_id), order attributes, quantities, discounts, and pre-calculated net_amount_inr.
 - fact_transactions_denorm (View): A flattened analytical view combining the fact table with date, product, and customer dimensions. I created this specifically to make exploration with genie(nlp) faster and convenient.
+
+<img width="1912" height="845" alt="image" src="https://github.com/user-attachments/assets/0b2c2c2d-7a5a-4a96-a4dd-31f72ad538fd" />
 
 
 ## 6. Visualizations & Dashboard
@@ -89,6 +94,9 @@ I built a dashboard directly inside Databricks to answer key business stakeholde
 - Weekend vs. Weekday Sales (Column Chart): Utilized the is_weekend flag from the date dimension to see when customers buy more.
 - KPI Scorecards: Displayed top-line metrics for Total Revenue (INR), Total Orders, and Active Customers.
 
+<img width="1915" height="1078" alt="image" src="https://github.com/user-attachments/assets/33cf4910-d9a0-4152-a2f1-1953f32a8c42" />
+
+
 ## 7. Pipeline Orchestration
 While I initially ran the notebooks step-by-step( setup -> Bronze -> Silver -> Gold), a production environment needs automation. I structured the workflow into a DAG (Directed Acyclic Graph) in Databricks Workflows.
 
@@ -96,6 +104,9 @@ While I initially ran the notebooks step-by-step( setup -> Bronze -> Silver -> G
 - Bronze Ingestion Task: Runs dimensional and fact ingestion notebooks in parallel.
 - Silver Cleansing Task: Triggers cleaning notebooks once Bronze tables are updated.
 - Gold Modeling Task: Builds final star-schema tables and denormalized views last.
+
+<img width="1916" height="837" alt="image" src="https://github.com/user-attachments/assets/149b8110-4c8a-4687-a5f2-40297c56d611" />
+
 
 ## 8. Repository Structure
 
